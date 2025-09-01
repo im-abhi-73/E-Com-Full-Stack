@@ -1,6 +1,11 @@
 package com.abhee.service;
 
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -132,24 +137,52 @@ public class OrderServiceImpl implements OrderService{
 	}
 
 	@Override
-	public List<Order> getOrderByEmail(String email) {
-		// TODO Auto-generated method stub
-		return null;
+	public List<OrderDto> getOrderByEmail(String email) {
+		
+		List<OrderDto> dtosList  = new ArrayList<>();	
+		
+		List<Order> orderList = orderRepo.findByEmail(email);
+		
+		for(Order order : orderList) {
+			
+			OrderDto dto = new OrderDto();
+			BeanUtils.copyProperties(order, dto);
+			dtosList.add(dto);		
+		}
+		return dtosList;
 	}
 
 	@Override
 	public purchaseOrderResponse updateOrder(PaymentCallBackDto paymentCallBackDto) {
-		// TODO Auto-generated method stub
-		return null;
+		
+		Order orderId = orderRepo.findByRazorPayOrderId(paymentCallBackDto.getRazorPayOrderId());
+		
+		if(orderId != null) {
+			
+			orderId.setOrderStatus("CONFIRMED");
+			orderId.setDeliveryDate(LocalDate.now().plusDays(4));
+			orderId.setRazorPayPaymentId(paymentCallBackDto.getRazorPayPaymentId());
+			
+			orderRepo.save(orderId);
+		}
+		return purchaseOrderResponse.builder()
+                .razorpayOrderId(paymentCallBackDto.getRazorPayPaymentId())
+                .orderStatus(orderId.getOrderStatus())
+                .OrderTrackingNumber(orderId.getOrderTrackingNO())
+                .build();
 	}
 
 	
 	private String generateOrderTrackingNumber() {
 		
-		//Logic 
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
+		String timestamp = sdf.format(new Date());
 		
+		String randomIdUUID = UUID.randomUUID().toString().substring(0,9).toUpperCase();
 		
-		return null;
+		//combine 	timetamp and uuid to from order tracking number
+		
+		return "OD"+timestamp+randomIdUUID;
 	}
 }
 
