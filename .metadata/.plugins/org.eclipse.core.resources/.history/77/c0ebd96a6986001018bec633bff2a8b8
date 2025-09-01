@@ -1,0 +1,11 @@
+package com.abhee.dto;
+
+public class PaymentCallBackDto {
+	
+	
+	private String razorPayOrderId;        
+	private String razorPayPaymentId; 
+	private String razorPaySignature;
+	
+
+}

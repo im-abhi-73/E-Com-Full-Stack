@@ -1,0 +1,12 @@
+package com.abhee.response;
+
+import com.abhee.dto.CustomerDto;
+
+public class AuthResponse {
+	
+	private CustomerDto customerDto;
+	
+	private String token;
+	
+
+}

@@ -1,0 +1,28 @@
+package com.abhee.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.abhee.dto.ProductCategoryDto;
+import com.abhee.response.ApiResponse;
+import com.abhee.service.ProductService;
+
+@RestController
+public class ProductRestController {
+
+	@Autowired
+	private ProductService productService;
+	
+	
+	
+	public ResponseEntity<ApiResponse<List<ProductCategoryDto>>> productCategories(){
+		
+		List<ProductCategoryDto> allCategories = productService.findAllCategories();
+		
+		return null;
+	}
+	
+}

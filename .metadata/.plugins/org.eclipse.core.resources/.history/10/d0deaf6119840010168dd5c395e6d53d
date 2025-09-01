@@ -1,0 +1,62 @@
+package com.abhee.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.abhee.dto.ProductCategoryDto;
+import com.abhee.dto.ProductDto;
+import com.abhee.entity.ProductCategory;
+import com.abhee.mapper.ProductCategoryMapper;
+import com.abhee.repo.ProductCategoryRepo;
+import com.abhee.repo.ProductRepo;
+
+
+@Service
+public class ProductServiceImpl implements ProductService {
+
+	@Autowired
+	private ProductRepo productRepo;
+	
+	@Autowired
+	private ProductCategoryRepo categoryRepo;
+	
+	
+	@Override
+	public List<ProductCategoryDto> findAllCategories() {
+		
+		List<ProductCategory> categories = categoryRepo.findAll();
+		
+		List<ProductCategory> dtoList = new ArrayList<>();
+		
+		for(ProductCategory category : categories) {
+			
+			ProductCategory dto = ProductCategoryMapper.convertToDto(category);
+			dtoList.add(dto);
+			
+		}
+		
+		return null;
+	}
+
+	@Override
+	public List<ProductDto> findProductByCategoryId(Long id) {
+		
+		return null;
+	}
+
+	@Override
+	public ProductDto findByProductId(Long id) {
+		
+		return null;
+	}
+
+	@Override
+	public ProductDto findByProductName(String productName) {
+		
+		return null;
+	}
+
+}

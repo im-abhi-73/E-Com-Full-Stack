@@ -1,0 +1,17 @@
+package com.abhee.dto;
+
+import lombok.Data;
+
+@Data
+public class OrderIdDto {
+	
+	
+	
+	private Integer orderItemId;	
+	private String imageUrl;	
+	private Double unitPrice;
+	private Integer quntity;
+	
+	
+
+}

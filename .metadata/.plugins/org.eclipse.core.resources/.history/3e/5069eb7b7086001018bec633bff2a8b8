@@ -1,0 +1,8 @@
+package com.abhee.service;
+
+public interface RezorPayService {
+
+	
+	public String createPaymentOrder(double amount);
+	
+}

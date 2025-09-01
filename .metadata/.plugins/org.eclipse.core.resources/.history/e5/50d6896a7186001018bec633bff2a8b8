@@ -1,0 +1,28 @@
+package com.abhee.service;
+
+import org.json.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.razorpay.RazorpayClient;
+
+@Service
+public class RazorPayServiceImpl implements RazorPayService {
+
+	
+	@Autowired
+	private RazorpayClient razorpayClient;
+	
+	@Override
+	public String createPaymentOrder(double amount) {
+		
+		JSONObject orderRequest = new JSONObject();
+		
+		orderRequest.put("amount", amount * 100); // amount is paisa.
+		orderRequest.put("currency","INR");
+		
+		
+		return null;
+	}
+
+}

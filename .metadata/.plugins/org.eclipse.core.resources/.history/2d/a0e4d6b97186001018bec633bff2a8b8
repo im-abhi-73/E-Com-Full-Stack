@@ -1,0 +1,10 @@
+package com.abhee.service;
+
+import com.abhee.entity.Order;
+
+public interface RazorPayService {
+
+	
+	public Order createPaymentOrder(double amount);
+	
+}

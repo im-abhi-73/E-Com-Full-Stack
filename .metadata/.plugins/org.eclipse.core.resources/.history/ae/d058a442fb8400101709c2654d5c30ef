@@ -1,0 +1,15 @@
+package com.abhee.dto;
+
+public class ResetPasswordDto {
+	
+	
+	private String customerName;
+
+	private String email;
+	
+	private String newPassword;
+	
+	private String comformPassword;
+	
+
+}

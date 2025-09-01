@@ -1,0 +1,10 @@
+package com.abhee;
+
+public class purchaseOrderResponse {
+	
+	
+	private String razorpayOrderId;
+	private String orderStatus;
+	private String OrderTrackingNumber;
+
+}

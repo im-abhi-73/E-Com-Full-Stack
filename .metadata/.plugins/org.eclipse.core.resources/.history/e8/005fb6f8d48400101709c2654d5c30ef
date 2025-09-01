@@ -1,0 +1,11 @@
+package com.abhee.dto;
+
+public class ProductCategoryDto {
+	
+	
+	private Long id;
+	private String  categoryName;
+	
+	
+
+}

@@ -1,0 +1,9 @@
+package com.abhee.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.abhee.entity.Product;
+
+public interface ProductRepo extends JpaRepository<Product, Long> {
+
+}

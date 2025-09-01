@@ -1,0 +1,23 @@
+package com.abhee.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.abhee.dto.PaymentCallBackDto;
+import com.abhee.entity.Order;
+import com.abhee.request.PurchaseOrderRequest;
+
+@Service
+public interface OrderService {
+	
+	
+	public PurchaseOrderRequest createOrder(PurchaseOrderRequest orderRequest);
+	
+	public List<Order>getOrderByEmail(String email);
+	
+	public String updateOrder(PaymentCallBackDto paymentCallBackDto);
+	
+	
+
+}

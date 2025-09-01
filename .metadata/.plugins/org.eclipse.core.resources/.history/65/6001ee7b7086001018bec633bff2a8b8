@@ -1,0 +1,8 @@
+package com.abhee.service;
+
+public interface RazorPayService {
+
+	
+	public String createPaymentOrder(double amount);
+	
+}

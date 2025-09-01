@@ -1,0 +1,19 @@
+package com.abhee.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "order")
+public class Order {
+	
+	
+	
+	private Integer orderId;
+	private String orderTrackingNO;
+	private Integer totalQnty;
+	
+
+}

@@ -1,0 +1,95 @@
+package com.abhee.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.abhee.dto.AddressDto;
+import com.abhee.dto.CustomerDto;
+import com.abhee.dto.OrderDto;
+import com.abhee.dto.PaymentCallBackDto;
+import com.abhee.entity.Customer;
+import com.abhee.entity.Order;
+import com.abhee.entity.OrderItem;
+import com.abhee.repo.AddressRepo;
+import com.abhee.repo.CustomerRepo;
+import com.abhee.repo.OrderItemRepo;
+import com.abhee.repo.OrderRepo;
+import com.abhee.request.PurchaseOrderRequest;
+
+@Service 
+public class OrderServiceImpl implements OrderService{
+	
+	
+	@Autowired
+	private OrderRepo orderRepo ;
+	
+	@Autowired
+	private CustomerRepo customerRepo;
+	
+	@Autowired
+	private AddressRepo addressRepo;
+	
+	@Autowired
+	private OrderItemRepo orderItemRepo;
+	
+	
+	
+	@Override
+	public PurchaseOrderRequest createOrder(PurchaseOrderRequest orderRequest) {
+		
+		CustomerDto customer = orderRequest.getCustomer();
+		AddressDto address = orderRequest.getAddress();
+		OrderDto order = orderRequest.getOrder();
+		List<OrderItem> orderItem = orderRequest.getOrderItem();
+		
+		Customer c = customerRepo.findByEmail(customer.getEmail());
+		
+		if(c == null) {
+			
+			//TODO : Inter Service Communication (Feign Client)
+			
+			c = new Customer();
+			c.setCustomerName(customer.getCustomerName());
+			c.setEmail(customer.getEmail());
+			c.setPhoneNumber(customer.getPhoneNumber());
+			customerRepo.save(c);
+		}
+		
+		
+		return null;
+	}
+
+	@Override
+	public List<Order> getOrderByEmail(String email) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String updateOrder(PaymentCallBackDto paymentCallBackDto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

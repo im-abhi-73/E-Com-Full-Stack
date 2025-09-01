@@ -1,0 +1,5 @@
+package com.abhee.request;
+
+public class PurchaseOrderRequest {
+
+}

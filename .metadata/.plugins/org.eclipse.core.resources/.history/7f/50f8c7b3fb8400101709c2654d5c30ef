@@ -1,0 +1,17 @@
+package com.abhee.service;
+
+import com.abhee.dto.CustomerDto;
+import com.abhee.dto.ResetPasswordDto;
+
+public interface CustomerService {
+	
+	
+	public Boolean isEmailUnique(String email);
+	
+	public Boolean register(CustomerDto customerDto);
+	
+	public Boolean resetPassword(ResetPasswordDto resetPasswordDto);
+	
+	
+
+}

@@ -1,0 +1,8 @@
+package com.abhee.request;
+
+import lombok.Data;
+
+@Data
+public class PurchaseOrderRequest {
+
+}

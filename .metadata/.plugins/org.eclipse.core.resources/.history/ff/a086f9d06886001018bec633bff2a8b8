@@ -1,0 +1,18 @@
+package com.abhee.dto;
+
+import java.time.LocalDate;
+
+public class OrderDto {
+	
+	
+	private Integer orderId;	
+	private String orderTrackingNO;
+	private Integer totalQnty;
+	private Double	 price;
+	private String status;
+	private LocalDate deliveryDate;	
+	private String razorPayOrderId;        // payment Initiated.
+	private String razorPayPaymentId;      // payment Completed.
+	private String invoiceUrl;
+
+}

@@ -1,0 +1,5 @@
+package com.abhee.entity;
+
+public class ProductCategory {
+
+}

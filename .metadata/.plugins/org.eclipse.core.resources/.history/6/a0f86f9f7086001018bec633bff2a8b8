@@ -1,0 +1,22 @@
+package com.abhee.service;
+
+import org.springframework.stereotype.Service;
+
+import com.razorpay.RazorpayClient;
+
+@Service
+public class RazorPayServiceImpl implements RazorPayService {
+
+	
+	
+	private RazorpayClient razorpayClient;
+	
+	@Override
+	public String createPaymentOrder(double amount) {
+		
+		
+		
+		return null;
+	}
+
+}

@@ -1,0 +1,5 @@
+package com.abhee.dto;
+
+public class OrderIdDto {
+
+}
